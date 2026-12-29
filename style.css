@@ -19,3 +19,7 @@ main{padding:0 0 60px}.hero{display:grid;grid-template-columns:minmax(0,1fr) 180
 .hero{grid-template-columns:minmax(0,1fr) 180px}
 @media(max-width:680px){.hero{grid-template-columns:minmax(0,1fr) 90px}}
 @media(max-width:390px){.hero{grid-template-columns:1fr}.hero .profile-photo{display:block;width:90px;max-width:100%;margin-top:4px;grid-row:1}}
+
+/* CV-backed research and experience sections */
+.project-role{color:var(--accent);font-size:13px;font-weight:600;margin-top:5px;line-height:1.5}.edu-detail{margin-top:5px;max-width:690px;line-height:1.65}.skills{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:16px}.skills>div{border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:17px 20px}.skills dt{font-weight:650;font-size:15px;margin-bottom:5px}.skills dd{margin:0;color:var(--muted);font-size:14px;line-height:1.65}.contributions li+li{margin-top:9px}.detail .meta{line-height:1.65}.detail .topics{margin-top:24px}
+@media(max-width:680px){.skills{grid-template-columns:1fr;gap:10px}.skills>div{padding:15px 18px}.edu-detail{margin-top:5px}.project-side{align-items:flex-start}.project-context{max-width:55%}.hero h1{font-size:clamp(32px,6vw,40px)}}
