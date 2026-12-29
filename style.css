@@ -23,3 +23,14 @@ main{padding:0 0 60px}.hero{display:grid;grid-template-columns:minmax(0,1fr) 180
 /* CV-backed research and experience sections */
 .project-role{color:var(--accent);font-size:13px;font-weight:600;margin-top:5px;line-height:1.5}.edu-detail{margin-top:5px;max-width:690px;line-height:1.65}.skills{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:16px}.skills>div{border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:17px 20px}.skills dt{font-weight:650;font-size:15px;margin-bottom:5px}.skills dd{margin:0;color:var(--muted);font-size:14px;line-height:1.65}.contributions li+li{margin-top:9px}.detail .meta{line-height:1.65}.detail .topics{margin-top:24px}
 @media(max-width:680px){.skills{grid-template-columns:1fr;gap:10px}.skills>div{padding:15px 18px}.edu-detail{margin-top:5px}.project-side{align-items:flex-start}.project-context{max-width:55%}.hero h1{font-size:clamp(32px,6vw,40px)}}
+
+/* Larger near-square profile frame, following the reference annotation. */
+.hero{grid-template-columns:minmax(0,1fr) 270px}
+.hero .profile-photo{width:100%;height:280px;aspect-ratio:auto;object-fit:cover;object-position:50% 82%}
+@media(max-width:680px){.hero{grid-template-columns:minmax(0,1fr) 116px}.hero .profile-photo{height:124px}}
+@media(max-width:390px){.hero{grid-template-columns:1fr}.hero .profile-photo{width:116px;height:124px;grid-row:1}}
+/* Actual MiniDuck hardware photos and short test clip. */
+.project-mini .project-side{gap:10px}.project-preview{display:block;width:100%;height:106px;object-fit:contain;background:var(--surface);border-radius:6px;border:1px solid var(--line)}
+.media-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start;margin-top:20px}.media-gallery figure{margin:0;min-width:0}.media-frame{height:300px;background:var(--soft);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;align-items:center;justify-content:center}.media-frame img,.media-frame video{width:100%;height:100%;object-fit:contain;display:block}.media-gallery figcaption{margin-top:8px;color:var(--muted);font-size:13px;text-align:center;line-height:1.5}
+@media(max-width:680px){.project-mini .project-side{display:grid;grid-template-columns:minmax(0,1fr) 66px minmax(0,1fr);align-items:center}.project-mini .project-context{max-width:none}.project-preview{height:64px}.media-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.media-frame{height:245px}.media-gallery figure:last-child{grid-column:1/-1;max-width:240px;width:100%;justify-self:center}.media-gallery figure:last-child .media-frame{height:340px}}
+@media(max-width:390px){.media-gallery{gap:10px}.media-frame{height:210px}}
