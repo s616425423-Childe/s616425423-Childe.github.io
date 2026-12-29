@@ -13,3 +13,9 @@ main{padding:0 0 60px}.hero{display:grid;grid-template-columns:minmax(0,1fr) 180
 @media(max-width:680px){.wrap{padding:0 22px}.nav{min-height:64px;gap:10px;flex-wrap:wrap;padding:11px 0}.links{gap:14px;font-size:13px;flex-wrap:wrap}.brand{font-size:15px}.hero{grid-template-columns:1fr 90px;gap:18px;padding:44px 0 38px;align-items:start}.avatar{font-size:32px;margin-top:4px}.hero h1{font-size:40px}.cn{font-size:16px}.role{font-size:16px}.lead{font-size:16px}.section{padding:32px 0}.project{grid-template-columns:1fr}.project-side{border-right:0;border-bottom:1px solid var(--line);padding:12px 18px;flex-direction:row;align-items:center;gap:10px}.project-context{text-align:right}.project-body{padding:18px}.edu{grid-template-columns:1fr}.edu time{font-size:13px}.detail{padding:34px 0}}
 @media(max-width:390px){.hero{grid-template-columns:1fr}.avatar{display:none}.links{gap:11px}.brand{width:100%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Profile photograph: preserve the original portrait aspect ratio. */
+.profile-photo{display:block;width:100%;height:auto;object-fit:contain;background:var(--surface)}
+.hero{grid-template-columns:minmax(0,1fr) 220px}
+@media(max-width:680px){.hero{grid-template-columns:minmax(0,1fr) 112px}}
+@media(max-width:390px){.hero{grid-template-columns:1fr}.hero .profile-photo{display:block;width:132px;max-width:100%;margin-top:4px;grid-row:1}}
