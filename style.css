@@ -29,8 +29,28 @@ main{padding:0 0 60px}.hero{display:grid;grid-template-columns:minmax(0,1fr) 180
 .hero .profile-photo{width:100%;height:280px;aspect-ratio:auto;object-fit:cover;object-position:50% 82%}
 @media(max-width:680px){.hero{grid-template-columns:minmax(0,1fr) 116px}.hero .profile-photo{height:124px}}
 @media(max-width:390px){.hero{grid-template-columns:1fr}.hero .profile-photo{width:116px;height:124px;grid-row:1}}
-/* Actual MiniDuck hardware photos and short test clip. */
-.project-mini .project-side{gap:10px}.project-preview{display:block;width:100%;height:106px;object-fit:contain;background:var(--surface);border-radius:6px;border:1px solid var(--line)}
-.media-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start;margin-top:20px}.media-gallery figure{margin:0;min-width:0}.media-frame{height:300px;background:var(--soft);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;align-items:center;justify-content:center}.media-frame img,.media-frame video{width:100%;height:100%;object-fit:contain;display:block}.media-gallery figcaption{margin-top:8px;color:var(--muted);font-size:13px;text-align:center;line-height:1.5}
-@media(max-width:680px){.project-mini .project-side{display:grid;grid-template-columns:minmax(0,1fr) 66px minmax(0,1fr);align-items:center}.project-mini .project-context{max-width:none}.project-preview{height:64px}.media-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.media-frame{height:245px}.media-gallery figure:last-child{grid-column:1/-1;max-width:240px;width:100%;justify-self:center}.media-gallery figure:last-child .media-frame{height:340px}}
-@media(max-width:390px){.media-gallery{gap:10px}.media-frame{height:210px}}
+/* Responsive project images: fill the entire frame without letterboxing.
+   For scientific figures use a natural-ratio detail view to preserve all data. */
+.project-has-preview .project-side{gap:10px}
+.project-preview{display:block;width:100%;height:auto;aspect-ratio:130/106;object-fit:cover;object-position:center;border-radius:6px;overflow:hidden}
+.media-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start;margin-top:20px}
+.media-gallery figure{margin:0;min-width:0}
+.media-gallery-miniduck{grid-template-columns:minmax(0,1.333fr) repeat(2,minmax(0,1fr))}
+.media-gallery-atec{grid-template-columns:minmax(0,1.655fr) minmax(0,1fr)}
+.media-gallery-wide{grid-template-columns:minmax(0,1fr)}
+.media-frame{display:block;width:100%;aspect-ratio:3/4;border-radius:12px;overflow:hidden;background:var(--soft)}
+.media-frame img,.media-frame video{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+.media-frame-portrait{aspect-ratio:9/16}
+.media-frame-atec{aspect-ratio:1219/1309}
+.media-frame-chart{aspect-ratio:auto;background:transparent}
+.media-frame-chart img{width:100%;height:auto;object-fit:contain}
+.media-gallery figcaption{margin-top:8px;color:var(--muted);font-size:13px;text-align:center;line-height:1.5}
+@media(max-width:680px){
+.project-has-preview .project-side{display:grid;grid-template-columns:minmax(0,1fr) 76px minmax(0,1fr);align-items:center}
+.project-has-preview .project-context{max-width:none}
+.media-gallery{gap:10px}
+.media-gallery-miniduck{grid-template-columns:minmax(0,1.333fr) minmax(0,1fr)}
+.media-gallery-miniduck figure:last-child{grid-column:1/-1;max-width:240px;width:100%;justify-self:center}
+.media-gallery-atec{grid-template-columns:minmax(0,1fr)}
+.media-gallery-atec figure:last-child{max-width:300px;width:100%;justify-self:center}
+}
