@@ -1,8 +1,130 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Undergraduate team research on multi-agent decision-making, Q-learning, game theory and quadrotor simulations under incomplete information."><title>Quadrotor UAV Pursuit-Evasion under Incomplete Information | Chuxuan Cai</title><script>(function(){try{var t=localStorage.getItem('cc-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}})();</script><link rel="stylesheet" href="../style.css?v=20261230-research"></head><body><header class="header"><nav class="wrap nav" aria-label="Main navigation"><a class="brand" href="../index.html">Chuxuan Cai</a><div class="links"><a href="../index.html#about">About</a><a href="../index.html#research">Research</a><a href="../index.html#projects">Projects</a><a href="../index.html#education">Education</a><a href="../index.html#contact">Contact</a><a href="../assets/Chuxuan_Cai_Academic_CV.pdf" target="_blank" rel="noopener">CV</a><button type="button" id="theme" class="theme" aria-label="Toggle color theme">☾</button></div></nav></header><main class="wrap"><article class="detail"><a class="back" href="../index.html#research">← All research experience</a><h1>Quadrotor UAV Pursuit-Evasion under Incomplete Information</h1><p class="meta">Undergraduate Research · Innovation &amp; Entrepreneurship Program · Feb – Dec 2025 · Team Leader</p><p class="lead">As team leader of an undergraduate innovation and entrepreneurship research project, I explored learning-based decision-making for multi-agent quadrotor systems in pursuit-evasion games under incomplete information.</p>
-<section class="section"><h2>Research problem</h2><p>Multi-agent robotics must make decisions under uncertainty while responding to other agents and changing observations. This project studied how reinforcement learning and game-theoretic modeling can support coordinated behavior in a simplified simulated environment.</p></section>
-<section class="section"><h2>Research approach</h2><ul class="contributions"><li>Studied game-theoretic modeling and decision-making under incomplete information.</li><li>Investigated tabular Q-learning for multi-agent decision-making, alongside least-squares trajectory prediction.</li><li>Built a simplified Python simulation to examine how learned agent trajectories changed with training.</li><li>Developed a ROS/PX4 simulation environment on Ubuntu as part of the wider project.</li></ul></section>
-<section class="section"><h2>Simulation experiments</h2><p>The project compared conventional behavior with learning-based trajectories at different iteration counts (10, 100 and 1,000). The report presents qualitative changes in trajectory behavior as learning progresses, while noting that the region of agent activity can grow. These examples demonstrate the simulation workflow rather than measured real-world performance.</p><div class="media-gallery media-gallery-comparison"><figure><a class="media-frame media-frame-chart" href="../assets/uav-research/simulation-1000-a.png" target="_blank" rel="noopener" aria-label="View full-size Illustrative multi-agent trajectories after 1,000 learning iterations, example A"><img src="../assets/uav-research/simulation-1000-a.png" alt="Illustrative multi-agent trajectories after 1,000 learning iterations, example A" width="542" height="406" loading="lazy"></a><figcaption>Simulation at 1,000 learning iterations — example A.</figcaption></figure><figure><a class="media-frame media-frame-chart" href="../assets/uav-research/simulation-1000-b.png" target="_blank" rel="noopener" aria-label="View full-size Illustrative multi-agent trajectories after 1,000 learning iterations, example B"><img src="../assets/uav-research/simulation-1000-b.png" alt="Illustrative multi-agent trajectories after 1,000 learning iterations, example B" width="540" height="407" loading="lazy"></a><figcaption>Simulation at 1,000 learning iterations — example B.</figcaption></figure></div></section>
-<section class="section"><h2>My contributions</h2><ul class="contributions"><li>Led the team and coordinated literature review, modeling and implementation.</li><li>Contributed to the Q-learning-based research and simulation environment development using C++ and Python.</li><li>The project received provincial-level approval at the mid-term review.</li></ul></section>
-<section class="section"><h2>Scope and limitations</h2><p>The study used simplified scenarios with idealized communication and motion assumptions. More systematic quantitative benchmarking and real-robot validation remain necessary; no physical flight performance is claimed here.</p></section>
-<div class="topics"><span class="topic">Multi-Agent Systems</span><span class="topic">Q-Learning</span><span class="topic">Game Theory</span><span class="topic">ROS/PX4</span><span class="topic">Python / C++</span></div></article></main><footer>© 2026 Chuxuan Cai</footer><script>const b=document.getElementById('theme');function current(){return document.documentElement.dataset.theme|| (matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}function sync(){let d=current()==='dark';b.textContent=d?'☀':'☾';b.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');b.title=b.getAttribute('aria-label')}b.addEventListener('click',()=>{let t=current()==='dark'?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('cc-theme',t)}catch(e){}sync()});sync();matchMedia('(prefers-color-scheme:dark)').addEventListener('change',sync);</script></body></html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="Undergraduate team research on multi-agent decision-making, Q-learning, game theory and quadrotor simulations under incomplete information."
+    >
+    <title>Quadrotor UAV Pursuit-Evasion under Incomplete Information | Chuxuan Cai</title>
+    <link rel="stylesheet" href="../style.css?v=20261231">
+  </head>
+  <body>
+    <!-- Site navigation. Project pages use ../ to reach the homepage. -->
+    <header class="header">
+      <nav class="wrap nav" aria-label="Main navigation">
+        <a class="brand" href="../index.html">Chuxuan Cai</a>
+        <div class="links">
+          <a href="../index.html#about">About</a>
+          <a href="../index.html#research">Research</a>
+          <a href="../index.html#projects">Projects</a>
+          <a href="../index.html#education">Education</a>
+          <a href="../index.html#contact">Contact</a>
+          <a href="../assets/Chuxuan_Cai_Academic_CV.pdf" target="_blank" rel="noopener">CV</a>
+          <a class="theme" href="../life.html" aria-label="Visit the dark personal page" title="Beyond Robotics"><span aria-hidden="true">☾</span></a>
+        </div>
+      </nav>
+    </header>
+    <main class="wrap">
+      <article class="detail">
+        <a class="back" href="../index.html#research">← All research experience</a>
+        <h1>Quadrotor UAV Pursuit-Evasion under Incomplete Information</h1>
+        <p class="meta">
+          Undergraduate Research · Innovation &amp; Entrepreneurship Program · Feb – Dec 2025 · Team Leader
+        </p>
+        <p class="lead">
+          As team leader of an undergraduate innovation and entrepreneurship research project, I explored
+          learning-based decision-making for multi-agent quadrotor systems in pursuit-evasion games under
+          incomplete information.
+        </p>
+
+        <section class="section">
+          <h2>Research problem</h2>
+          <p>
+            Multi-agent robotics must make decisions under uncertainty while responding to other agents and
+            changing observations. This project studied how reinforcement learning and game-theoretic modeling
+            can support coordinated behavior in a simplified simulated environment.
+          </p>
+        </section>
+
+        <section class="section">
+          <h2>Research approach</h2>
+          <ul class="contributions">
+            <li>Studied game-theoretic modeling and decision-making under incomplete information.</li>
+            <li>
+              Investigated tabular Q-learning for multi-agent decision-making, alongside least-squares
+              trajectory prediction.
+            </li>
+            <li>
+              Built a simplified Python simulation to examine how learned agent trajectories changed with
+              training.
+            </li>
+            <li>Developed a ROS/PX4 simulation environment on Ubuntu as part of the wider project.</li>
+          </ul>
+        </section>
+
+        <section class="section">
+          <h2>Simulation experiments</h2>
+          <p>
+            The project compared conventional behavior with learning-based trajectories at different iteration
+            counts (10, 100 and 1,000). The report presents qualitative changes in trajectory behavior as
+            learning progresses, while noting that the region of agent activity can grow. These examples
+            demonstrate the simulation workflow rather than measured real-world performance.
+          </p>
+          <div class="media-gallery media-gallery-comparison">
+            <figure>
+              <a
+                class="media-frame media-frame-chart"
+                href="../assets/uav-research/simulation-1000-a.png"
+                target="_blank"
+                rel="noopener"
+                aria-label="View full-size Illustrative multi-agent trajectories after 1,000 learning iterations, example A"
+              ><img src="../assets/uav-research/simulation-1000-a.png" alt="Illustrative multi-agent trajectories after 1,000 learning iterations, example A" width="542" height="406" loading="lazy"></a>
+              <figcaption>Simulation at 1,000 learning iterations — example A.</figcaption>
+            </figure>
+            <figure>
+              <a
+                class="media-frame media-frame-chart"
+                href="../assets/uav-research/simulation-1000-b.png"
+                target="_blank"
+                rel="noopener"
+                aria-label="View full-size Illustrative multi-agent trajectories after 1,000 learning iterations, example B"
+              ><img src="../assets/uav-research/simulation-1000-b.png" alt="Illustrative multi-agent trajectories after 1,000 learning iterations, example B" width="540" height="407" loading="lazy"></a>
+              <figcaption>Simulation at 1,000 learning iterations — example B.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2>My contributions</h2>
+          <ul class="contributions">
+            <li>Led the team and coordinated literature review, modeling and implementation.</li>
+            <li>
+              Contributed to the Q-learning-based research and simulation environment development using C++ and
+              Python.
+            </li>
+            <li>The project received provincial-level approval at the mid-term review.</li>
+          </ul>
+        </section>
+
+        <section class="section">
+          <h2>Scope and limitations</h2>
+          <p>
+            The study used simplified scenarios with idealized communication and motion assumptions. More
+            systematic quantitative benchmarking and real-robot validation remain necessary; no physical flight
+            performance is claimed here.
+          </p>
+        </section>
+        <div class="topics">
+          <span class="topic">Multi-Agent Systems</span>
+          <span class="topic">Q-Learning</span>
+          <span class="topic">Game Theory</span>
+          <span class="topic">ROS/PX4</span>
+          <span class="topic">Python / C++</span>
+        </div>
+      </article>
+    </main>
+    <footer>© 2026 Chuxuan Cai</footer>
+  </body>
+</html>

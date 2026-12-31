@@ -1,0 +1,168 @@
+/* Personal page only. The academic pages do not load this stylesheet. */
+
+/* Colors, atmosphere and page layout */
+.life {
+  --bg: #121a24;
+  --surface: #202a38;
+  --text: #f1eee9;
+  --muted: #b4becb;
+  --line: #3b4655;
+  --accent: #e4c5a0;
+  --soft: #242f3e;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(ellipse at 12% 0%, #293b4e 0%, transparent 52%),
+    radial-gradient(ellipse at 95% 82%, #2b2934 0%, transparent 48%),
+    var(--bg);
+}
+
+.life .life-header {
+  background: #121a24;
+  background: rgba(18, 26, 36, 0.92);
+  border-color: rgba(180, 190, 203, 0.16);
+}
+
+.life .brand {
+  font-size: 22px;
+  letter-spacing: -0.035em;
+}
+
+.life .links .theme {
+  border-color: var(--line);
+  color: var(--accent);
+  background: transparent;
+}
+
+.life .links .theme:hover {
+  border-color: var(--accent);
+}
+
+.life-main {
+  flex: 1;
+  width: 100%;
+  display: grid;
+  align-content: center;
+  padding-top: clamp(48px, 7vw, 100px);
+  padding-bottom: clamp(48px, 7vw, 100px);
+}
+
+.life-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  gap: clamp(32px, 7vw, 92px);
+  align-items: center;
+}
+
+/* Introduction */
+.life-kicker {
+  margin-bottom: 20px;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.life-hero h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(48px, 7vw, 84px);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.045em;
+}
+
+.life-name {
+  margin-top: 20px;
+  font-size: 16px;
+  color: var(--muted);
+}
+
+.life-name span {
+  margin-left: 8px;
+}
+
+.life-lead {
+  margin-top: 32px;
+  max-width: 440px;
+  color: var(--muted);
+  font-size: 19px;
+  line-height: 1.75;
+}
+
+.life-social {
+  margin-top: 30px;
+}
+
+.life-social .pill {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: var(--line);
+  color: var(--text);
+  padding: 8px 16px;
+  border-radius: 999px;
+}
+
+/* Portrait and caption */
+.life-photo {
+  margin: 0;
+}
+
+.life-photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  height: auto;
+  object-fit: cover;
+  border-radius: 18px;
+  border: 1px solid rgba(228, 197, 160, 0.24);
+  box-shadow: 0 22px 72px #0b111a99;
+}
+
+.life-photo figcaption {
+  margin-top: 13px;
+  color: var(--muted);
+  font-size: 13px;
+  text-align: right;
+}
+
+.life-footer {
+  width: 100%;
+  padding-top: 20px;
+  padding-bottom: 26px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  border-top: 1px solid rgba(180, 190, 203, 0.16);
+}
+
+/* Mobile layout */
+@media (max-width: 680px) {
+  .life .nav {
+    flex-wrap: nowrap;
+  }
+
+  .life .brand {
+    width: auto;
+  }
+
+  .life-hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+
+  .life-photo {
+    max-width: 340px;
+  }
+
+  .life-hero h1 {
+    font-size: clamp(44px, 10vw, 60px);
+  }
+
+  .life-lead {
+    margin-top: 24px;
+    font-size: 17px;
+  }
+}
