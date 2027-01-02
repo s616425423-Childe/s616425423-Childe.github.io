@@ -73,22 +73,126 @@ document.addEventListener("visibilitychange", () => {
   if (!document.hidden) updateAtmosphere();
 });
 
-/* 3. Record motion: brief visual feedback when opening a music link.
-   These are external search links, not a local audio player. */
+/* 3. Music player
+   Each song's data-audio and data-cover values are configured in life.html.
+   Empty audio paths preserve the external Spotify link. */
 const record = document.getElementById("life-record");
+const recordCover = document.getElementById("life-record-cover");
+const audioPlayer = document.getElementById("life-audio");
+const nowPlaying = document.getElementById("life-now-playing");
+const trackTitle = document.getElementById("life-now-playing-title");
+const playerNote = document.getElementById("life-player-note");
+const tracks = Array.from(document.querySelectorAll(".life-track-link"));
 
-if (record) {
-  document.querySelectorAll(".life-track-link").forEach((link) => {
-    link.addEventListener("click", () => {
-      record.classList.remove("is-spinning");
-      void record.offsetWidth; // Restart the animation on repeat clicks.
-      record.classList.add("is-spinning");
+let activeTrack = null;
+let currentSource = "";
+
+function setRecordPlaying(isPlaying) {
+  record?.classList.toggle("is-playing", isPlaying);
+}
+
+function setRecordCover(source) {
+  if (!recordCover) return;
+
+  recordCover.hidden = !source;
+  if (source) {
+    recordCover.src = source;
+  } else {
+    recordCover.removeAttribute("src");
+  }
+}
+
+recordCover?.addEventListener("error", () => setRecordCover(""));
+
+function updateTrackSelection(track) {
+  activeTrack = track;
+  tracks.forEach((link) => {
+    if (link === track) {
+      link.setAttribute("aria-current", "true");
+    } else {
+      link.removeAttribute("aria-current");
+    }
+    if (link.dataset.audio) {
+      const icon = link.querySelector("[aria-hidden]");
+      if (icon) icon.textContent =
+        link === activeTrack && !audioPlayer.paused ? "Ⅱ" : "▶";
+    }
+  });
+}
+
+async function playCurrentTrack() {
+  try {
+    await audioPlayer.play();
+  } catch (error) {
+    // A subsequent song selection can interrupt a pending play request.
+    if (error.name === "AbortError") return;
+    setRecordPlaying(false);
+    playerNote.textContent = "Unable to play this audio. Try the player controls.";
+    updateTrackSelection(activeTrack);
+  }
+}
+
+function selectTrack({ source, cover = "", title, link = null }) {
+  if (!audioPlayer || !source) return;
+
+  if (currentSource === source && activeTrack === link) {
+    if (audioPlayer.paused) {
+      playCurrentTrack();
+    } else {
+      audioPlayer.pause();
+    }
+    return;
+  }
+
+  audioPlayer.pause();
+  setRecordPlaying(false);
+  currentSource = source;
+  audioPlayer.src = source;
+  setRecordCover(cover);
+  nowPlaying.hidden = false;
+  trackTitle.textContent = title;
+  playerNote.textContent = "Use the player below to pause, seek, or adjust audio.";
+  updateTrackSelection(link);
+  playCurrentTrack();
+}
+
+if (audioPlayer && record) {
+  tracks.forEach((link) => {
+    if (!link.dataset.audio) return;
+    const icon = link.querySelector("[aria-hidden]");
+    if (icon) icon.textContent = "▶";
+    link.addEventListener("click", (event) => {
+      event.preventDefault();
+      selectTrack({
+        source: link.dataset.audio,
+        cover: link.dataset.cover,
+        title: link.dataset.trackTitle,
+        link,
+      });
     });
   });
 
-  record.addEventListener("animationend", () => {
-    record.classList.remove("is-spinning");
+  audioPlayer.addEventListener("playing", () => {
+    setRecordPlaying(true);
+    updateTrackSelection(activeTrack);
   });
+
+  ["pause", "ended", "waiting", "seeking", "error", "emptied"].forEach((name) => {
+    audioPlayer.addEventListener(name, () => {
+      setRecordPlaying(false);
+      updateTrackSelection(activeTrack);
+    });
+  });
+
+  audioPlayer.addEventListener("seeked", () => {
+    if (!audioPlayer.paused && !audioPlayer.ended) setRecordPlaying(true);
+  });
+
+  audioPlayer.addEventListener("error", () => {
+    playerNote.textContent = "This audio file could not be loaded.";
+  });
+
+
 }
 
 /* 4. Easter eggs: work with touch, mouse, and keyboard */

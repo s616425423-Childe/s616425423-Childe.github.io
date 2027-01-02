@@ -9,8 +9,8 @@
     >
     <title>Childe | Beyond Robotics</title>
     <link rel="stylesheet" href="style.css?v=20261231">
-    <link rel="stylesheet" href="life.css?v=20270102b">
-    <script src="life.js?v=20270102b" defer></script>
+    <link rel="stylesheet" href="life.css?v=20270102d">
+    <script src="life.js?v=20270102d" defer></script>
   </head>
 
   <body class="life" data-atmosphere="night" data-palette="auto">
@@ -92,7 +92,7 @@
       </section>
 
       <!-- MUSIC: edit artist names and the song list here.
-           Track links open a music-platform search. Only add site-hosted audio with public distribution permission. -->
+           Each track can have a data-audio and data-cover path. Only use audio and covers cleared for public distribution. Empty paths keep the Spotify links. -->
       <section class="life-section" id="music" aria-labelledby="music-title">
         <div class="life-section-heading">
           <h2 id="music-title">On repeat.</h2>
@@ -101,7 +101,8 @@
         <div class="life-music-grid">
           <div class="life-artist-feature">
             <div class="life-record-art" id="life-record" aria-hidden="true">
-              <span></span>
+              <span class="life-record-label"></span>
+              <img id="life-record-cover" alt="" hidden>
             </div>
             <div class="life-artist-copy">
               <p class="life-small-label">Current favorites</p>
@@ -116,40 +117,46 @@
           </div>
           <div class="life-playlist">
             <h3>A few songs I like</h3>
-            <p class="life-player-note">Find each song on Spotify.</p>
+            <p class="life-player-note" id="life-player-note">
+              Select a song to listen here when audio is available, or open Spotify.
+            </p>
+            <div class="life-now-playing" id="life-now-playing" hidden>
+              <p id="life-now-playing-title" aria-live="polite"></p>
+              <audio id="life-audio" controls preload="none" aria-label="Music player"></audio>
+            </div>
             <ul class="life-track-list">
               <li>
-                <a class="life-track-link" href="https://open.spotify.com/search/%E7%88%B1%E9%94%99" target="_blank" rel="noopener noreferrer">
+                <a class="life-track-link" data-track-title="爱错" data-audio="" data-cover="" href="https://open.spotify.com/search/%E7%88%B1%E9%94%99" target="_blank" rel="noopener noreferrer">
                   <span lang="zh">爱错</span><span aria-hidden="true">↗</span>
                 </a>
               </li>
               <li>
-                <a class="life-track-link" href="https://open.spotify.com/search/%E6%B5%81%E6%B2%99" target="_blank" rel="noopener noreferrer">
+                <a class="life-track-link" data-track-title="流沙" data-audio="" data-cover="" href="https://open.spotify.com/search/%E6%B5%81%E6%B2%99" target="_blank" rel="noopener noreferrer">
                   <span lang="zh">流沙</span><span aria-hidden="true">↗</span>
                 </a>
               </li>
               <li>
-                <a class="life-track-link" href="https://open.spotify.com/search/%E8%8A%B1%E7%94%B0%E9%94%99" target="_blank" rel="noopener noreferrer">
+                <a class="life-track-link" data-track-title="花田错" data-audio="" data-cover="" href="https://open.spotify.com/search/%E8%8A%B1%E7%94%B0%E9%94%99" target="_blank" rel="noopener noreferrer">
                   <span lang="zh">花田错</span><span aria-hidden="true">↗</span>
                 </a>
               </li>
               <li>
-                <a class="life-track-link" href="https://open.spotify.com/search/%E6%99%AE%E9%80%9A%E6%9C%8B%E5%8F%8B" target="_blank" rel="noopener noreferrer">
+                <a class="life-track-link" data-track-title="普通朋友" data-audio="" data-cover="" href="https://open.spotify.com/search/%E6%99%AE%E9%80%9A%E6%9C%8B%E5%8F%8B" target="_blank" rel="noopener noreferrer">
                   <span lang="zh">普通朋友</span><span aria-hidden="true">↗</span>
                 </a>
               </li>
               <li>
-                <a class="life-track-link" href="https://open.spotify.com/search/%E4%BC%A0%E5%A5%87" target="_blank" rel="noopener noreferrer">
+                <a class="life-track-link" data-track-title="传奇" data-audio="" data-cover="" href="https://open.spotify.com/search/%E4%BC%A0%E5%A5%87" target="_blank" rel="noopener noreferrer">
                   <span lang="zh">传奇</span><span aria-hidden="true">↗</span>
                 </a>
               </li>
               <li>
-                <a class="life-track-link" href="https://open.spotify.com/search/We%20Don%27t%20Talk%20Anymore" target="_blank" rel="noopener noreferrer">
+                <a class="life-track-link" data-track-title="We Don't Talk Anymore" data-audio="" data-cover="" href="https://open.spotify.com/search/We%20Don%27t%20Talk%20Anymore" target="_blank" rel="noopener noreferrer">
                   We Don't Talk Anymore<span aria-hidden="true">↗</span>
                 </a>
               </li>
               <li>
-                <a class="life-track-link" href="https://open.spotify.com/search/%E5%B0%8F%E9%95%87%E5%A7%91%E5%A8%98" target="_blank" rel="noopener noreferrer">
+                <a class="life-track-link" data-track-title="小镇姑娘" data-audio="" data-cover="" href="https://open.spotify.com/search/%E5%B0%8F%E9%95%87%E5%A7%91%E5%A8%98" target="_blank" rel="noopener noreferrer">
                   <span lang="zh">小镇姑娘</span><span aria-hidden="true">↗</span>
                 </a>
               </li>
@@ -165,37 +172,59 @@
           <p>Games, competition, and keeping in touch with friends.</p>
         </div>
         <div class="life-gaming-grid">
-          <div class="life-game-feature">
-            <div class="life-game-pattern" aria-hidden="true"></div>
-            <div class="life-game-copy">
-              <span class="life-small-label">Favorite genre</span>
+          <div class="life-game-overview">
+            <div>
               <h3>FPS</h3>
               <p>First-person shooters are my favorite kind of competitive game these days.</p>
-              <p class="life-game-stat">2–3k <span>hours, roughly, across FPS games</span></p>
             </div>
+            <p class="life-game-stat">2–3k <span>hours, roughly, across FPS games</span></p>
           </div>
-          <div class="life-game-details">
-            <!-- Feature these two games now; link to their own pages
-                 only after approved screenshots and stories are available. -->
-            <div class="life-game-focus">
-              <article class="life-game-tile life-game-tile-valorant">
+
+          <!-- Game poster reference images: see assets/life/posters/SOURCES.md. -->
+          <div class="life-game-focus">
+            <article class="life-game-tile life-game-tile-feature">
+              <img src="assets/life/posters/valorant.webp" alt="" loading="lazy">
+              <div class="life-game-caption">
                 <h3>VALORANT</h3>
                 <p lang="zh">无畏契约</p>
-              </article>
-              <article class="life-game-tile life-game-tile-delta">
+              </div>
+            </article>
+            <article class="life-game-tile life-game-tile-feature">
+              <img src="assets/life/posters/delta-force.webp" alt="" loading="lazy">
+              <div class="life-game-caption">
                 <h3>Delta Force</h3>
                 <p lang="zh">三角洲行动</p>
-              </article>
-            </div>
-            <h3>More games I've played</h3>
-            <ul class="life-game-list">
-              <li>Counter-Strike</li>
-              <li>CrossFire</li>
-              <li lang="zh">生死狙击</li>
-              <li>PUBG</li>
-            </ul>
-            <div class="life-game-memory">
-              <h3>Sekiro: Shadows Die Twice</h3>
+              </div>
+            </article>
+          </div>
+
+          <h3 class="life-games-subheading">More games I've played</h3>
+          <div class="life-game-list">
+            <article class="life-game-tile">
+              <img src="assets/life/posters/counter-strike.webp" alt="" loading="lazy">
+              <div class="life-game-caption"><h3>Counter-Strike</h3></div>
+            </article>
+            <article class="life-game-tile">
+              <img src="assets/life/posters/crossfire.webp" alt="" loading="lazy">
+              <div class="life-game-caption"><h3>CrossFire</h3></div>
+            </article>
+            <article class="life-game-tile">
+              <img src="assets/life/posters/sheng-si-ju-ji.webp" alt="" loading="lazy">
+              <div class="life-game-caption"><h3 lang="zh">生死狙击</h3></div>
+            </article>
+            <article class="life-game-tile">
+              <img src="assets/life/posters/pubg.webp" alt="" loading="lazy">
+              <div class="life-game-caption"><h3>PUBG</h3></div>
+            </article>
+          </div>
+
+          <div class="life-game-memory">
+            <article class="life-game-tile life-game-tile-memory">
+              <img src="assets/life/posters/sekiro.webp" alt="" loading="lazy">
+              <div class="life-game-caption"><h3>Sekiro: Shadows Die Twice</h3></div>
+            </article>
+            <div>
+              <h3>A single-player memory</h3>
               <p>The first single-player PC game I remember seeking out on my own.</p>
             </div>
           </div>
@@ -256,7 +285,7 @@
               aria-expanded="false"
               aria-controls="cola-surprise"
             >
-              <span class="life-cola-art" aria-hidden="true"><span></span></span>
+              <img class="life-cola-art" src="assets/life/cola.webp" alt="" width="54" height="66">
             </button>
             <h3>Coca-Cola.</h3>
             <p>A favorite drink.</p>
