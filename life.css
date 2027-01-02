@@ -1,168 +1,1096 @@
-/* Personal page only. The academic pages do not load this stylesheet. */
+/* Personal page only. Academic pages never load this file. */
 
-/* Colors, atmosphere and page layout */
+/* 1. Theme colors and time-of-day variations */
 .life {
-  --bg: #121a24;
-  --surface: #202a38;
-  --text: #f1eee9;
-  --muted: #b4becb;
-  --line: #3b4655;
-  --accent: #e4c5a0;
-  --soft: #242f3e;
+  --bg: #111923;
+  --surface: #1d2734;
+  --text: #f1eee8;
+  --muted: #b8c2ce;
+  --line: #3b4656;
+  --accent: #e2c49b;
+  --blue: #a9c6df;
+  --lavender: #c3b3df;
+  --glow: #334962;
+  --glow-secondary: #302b40;
+  --sky-start: #303f60;
+  --sky-end: #8a7889;
+  --shadow: 0 20px 58px #090f1870;
+  --header: #121a24ed;
+  --card: #ffffff05;
+  --card-hover: #ffffff0a;
+  --artist-from: #30364c;
+  --artist-to: #182332;
+  --game-from: #1b303e;
+  --game-to: #202a3b;
+  --sea-top: #52677c;
+  --sea-bottom: #203245;
+  --life-gutter: clamp(20px, 5vw, 64px);
   min-height: 100vh;
-  min-height: 100svh;
   display: flex;
   flex-direction: column;
   background:
-    radial-gradient(ellipse at 12% 0%, #293b4e 0%, transparent 52%),
-    radial-gradient(ellipse at 95% 82%, #2b2934 0%, transparent 48%),
+    radial-gradient(ellipse at 12% 4%, var(--glow) 0%, transparent 34%),
+    radial-gradient(ellipse at 90% 68%, var(--glow-secondary) 0%, transparent 29%),
     var(--bg);
+  background-repeat: no-repeat;
 }
 
-.life .life-header {
-  background: #121a24;
-  background: rgba(18, 26, 36, 0.92);
-  border-color: rgba(180, 190, 203, 0.16);
+.life[data-atmosphere="morning"] {
+  --bg: #172330;
+  --glow: #465c75;
+  --glow-secondary: #493b40;
+  --sky-start: #637c99;
+  --sky-end: #cf9f85;
+  --accent: #f0ceae;
 }
 
-.life .brand {
-  font-size: 22px;
-  letter-spacing: -0.035em;
+.life[data-atmosphere="day"] {
+  --bg: #172635;
+  --glow: #385a71;
+  --glow-secondary: #283a48;
+  --sky-start: #517a9d;
+  --sky-end: #baceda;
+  --accent: #f0d1a2;
 }
 
-.life .links .theme {
-  border-color: var(--line);
+.life[data-atmosphere="evening"] {
+  --bg: #1a202e;
+  --glow: #514b66;
+  --glow-secondary: #443044;
+  --sky-start: #574c75;
+  --sky-end: #c68e86;
+  --accent: #f1c4a4;
+}
+
+/* Color selection overrides time-of-day colors, but Auto keeps them. */
+.life[data-palette="black"] {
+  --bg: #101115;
+  --surface: #202127;
+  --text: #f5f4f2;
+  --muted: #c2c3c9;
+  --line: #4b4d55;
+  --accent: #ece2c9;
+  --blue: #d2d4db;
+  --lavender: #ccc1e0;
+  --glow: #32343c;
+  --glow-secondary: #22232b;
+  --header: #14151aed;
+  --card: #ffffff08;
+  --artist-from: #303139;
+  --artist-to: #191a20;
+  --game-from: #292b33;
+  --game-to: #1d1e24;
+  --sky-start: #343944;
+  --sky-end: #86848c;
+  --sea-top: #525660;
+  --sea-bottom: #262932;
+}
+
+.life[data-palette="white"],
+.life[data-palette="blue"],
+.life[data-palette="purple"],
+.life[data-palette="gold"] {
+  color-scheme: light;
+  --bg: #f6f5f1;
+  --surface: #fffefa;
+  --text: #20252c;
+  --muted: #4a515c;
+  --line: #c8cbd0;
+  --accent: #72542d;
+  --blue: #435e79;
+  --lavender: #625580;
+  --glow: #ffffff;
+  --glow-secondary: #e2e7ed;
+  --header: #fcfbf8ed;
+  --card: #ffffffb8;
+  --card-hover: #ffffff;
+  --shadow: 0 18px 48px #202b3c22;
+  --artist-from: #f0edf4;
+  --artist-to: #fffdf8;
+  --game-from: #e0e8ee;
+  --game-to: #f7f8fa;
+  --sky-start: #92a5b8;
+  --sky-end: #e2c4b4;
+  --sea-top: #7794a7;
+  --sea-bottom: #405c70;
+}
+
+.life[data-palette="blue"] {
+  --bg: #dceef8;
+  --surface: #effaff;
+  --text: #1c3345;
+  --muted: #365568;
+  --line: #9dbdce;
+  --accent: #195a82;
+  --blue: #18577d;
+  --lavender: #505b8e;
+  --glow: #a8d7f3;
+  --glow-secondary: #e9f6fe;
+  --header: #e9f6fced;
+  --artist-from: #b9d9eb;
+  --artist-to: #edf8fe;
+  --game-from: #c2e0f0;
+  --game-to: #eaf6fd;
+  --sky-start: #68a5ce;
+  --sky-end: #d4effc;
+  --sea-top: #76a3bc;
+  --sea-bottom: #3e6b88;
+}
+
+.life[data-palette="purple"] {
+  --bg: #ebe2f4;
+  --surface: #fbf7ff;
+  --text: #302940;
+  --muted: #544969;
+  --line: #bbaccf;
+  --accent: #684991;
+  --blue: #5a4a83;
+  --lavender: #67448b;
+  --glow: #c5acdF;
+  --glow-secondary: #f9f2fc;
+  --header: #f4eafbed;
+  --artist-from: #d5c4eb;
+  --artist-to: #f9f3ff;
+  --game-from: #d7c7ee;
+  --game-to: #f7f2fc;
+  --sky-start: #9585bb;
+  --sky-end: #e8c8e9;
+  --sea-top: #877ca8;
+  --sea-bottom: #554768;
+}
+
+.life[data-palette="gold"] {
+  --bg: #f5e7c8;
+  --surface: #fff9eb;
+  --text: #382d20;
+  --muted: #63533a;
+  --line: #c9b178;
+  --accent: #815516;
+  --blue: #705932;
+  --lavender: #775845;
+  --glow: #e9c77e;
+  --glow-secondary: #fff5dc;
+  --header: #fff3d9ed;
+  --artist-from: #e9d4a3;
+  --artist-to: #fff8e6;
+  --game-from: #ead3a1;
+  --game-to: #fbf1d9;
+  --sky-start: #c69a64;
+  --sky-end: #f7dca8;
+  --sea-top: #a79b83;
+  --sea-bottom: #6d6759;
+}
+
+/* 2. Shared personal-page layout and navigation */
+html:has(body.life) {
+  scroll-padding-top: 0;
+}
+
+.life-shell {
+  width: min(100%, 1220px);
+  padding-inline: var(--life-gutter);
+  margin-inline: auto;
+}
+
+.life-skip {
+  position: fixed;
+  top: 8px;
+  left: 12px;
+  z-index: 20;
+  padding: 8px 12px;
+  background: var(--surface);
+  color: var(--text);
+  transform: translateY(-160%);
+}
+
+.life-skip:focus {
+  transform: translateY(0);
+}
+
+.life-header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--header);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(16px);
+}
+
+.life-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 70px;
+  gap: 24px;
+}
+
+.life-brand {
+  color: var(--text);
+  font-size: 25px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.06em;
+  flex-shrink: 0;
+}
+
+.life-brand span {
   color: var(--accent);
-  background: transparent;
 }
 
-.life .links .theme:hover {
-  border-color: var(--accent);
+.life-nav-links {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 2vw, 25px);
+}
+
+.life-nav-links a,
+.life-academic-link {
+  font-size: 13px;
+  font-weight: 550;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.life-academic-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.life-sun {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--accent);
+  font-size: 18px;
+}
+
+.life-nav a:hover,
+.life-footer a:hover {
+  color: var(--accent);
 }
 
 .life-main {
   flex: 1;
-  width: 100%;
-  display: grid;
-  align-content: center;
-  padding-top: clamp(48px, 7vw, 100px);
-  padding-bottom: clamp(48px, 7vw, 100px);
+  padding-bottom: 64px;
 }
 
+.life-section,
+.life-hero {
+  scroll-margin-top: 96px;
+}
+
+/* 3. Hero and portrait */
 .life-hero {
   display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
-  gap: clamp(32px, 7vw, 92px);
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.8fr);
+  gap: clamp(36px, 7vw, 100px);
   align-items: center;
+  min-height: 670px;
+  padding-block: clamp(64px, 10vw, 126px);
 }
 
-/* Introduction */
-.life-kicker {
-  margin-bottom: 20px;
+.life-kicker,
+.life-small-label {
+  display: block;
   color: var(--accent);
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 650;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.15em;
   text-transform: uppercase;
 }
 
-.life-hero h1 {
+.life-kicker {
+  margin-bottom: 20px;
+}
+
+.life-hero h1,
+.life-section h2 {
   font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(48px, 7vw, 84px);
   font-weight: 400;
-  line-height: 1.05;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.055em;
 }
 
-.life-name {
-  margin-top: 20px;
-  font-size: 16px;
-  color: var(--muted);
+.life-hero h1 {
+  font-size: clamp(58px, 6.9vw, 100px);
+  line-height: 1.04;
+  max-width: 680px;
 }
 
-.life-name span {
-  margin-left: 8px;
+.life-hero h1 em {
+  font-weight: 400;
+  color: var(--accent);
 }
 
 .life-lead {
-  margin-top: 32px;
-  max-width: 440px;
+  margin-top: 24px;
+  color: var(--text);
+  font-size: clamp(20px, 2.3vw, 28px);
+  letter-spacing: -0.025em;
+}
+
+.life-description {
+  max-width: 450px;
+  margin-top: 14px;
   color: var(--muted);
-  font-size: 19px;
-  line-height: 1.75;
+  font-size: 17px;
+  line-height: 1.85;
 }
 
 .life-social {
-  margin-top: 30px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 28px;
 }
 
-.life-social .pill {
-  background: rgba(255, 255, 255, 0.04);
-  border-color: var(--line);
-  color: var(--text);
-  padding: 8px 16px;
+.life-social a {
+  border: 1px solid var(--line);
   border-radius: 999px;
+  background: var(--card);
+  padding: 6px 15px;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  transition: border-color 180ms, background 180ms;
 }
 
-/* Portrait and caption */
+.life-social a:hover {
+  border-color: var(--accent);
+  background: var(--card-hover);
+  text-decoration: none;
+}
+
+.life-social a span {
+  color: var(--accent);
+}
+
+.life-explore {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  margin-top: 36px;
+  color: var(--accent);
+  font-size: 14px;
+}
+
 .life-photo {
   margin: 0;
+  max-width: 350px;
+  justify-self: center;
+  width: 100%;
+}
+
+.life-photo-frame {
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 116px 116px 16px 16px;
+  background: var(--card);
+  box-shadow: var(--shadow);
 }
 
 .life-photo img {
   display: block;
   width: 100%;
-  aspect-ratio: 3 / 4;
   height: auto;
+  aspect-ratio: 3 / 4;
   object-fit: cover;
-  border-radius: 18px;
-  border: 1px solid rgba(228, 197, 160, 0.24);
-  box-shadow: 0 22px 72px #0b111a99;
+  object-position: 50% 55%;
+  border-radius: 107px 107px 11px 11px;
 }
 
 .life-photo figcaption {
-  margin-top: 13px;
+  font-size: 12px;
   color: var(--muted);
-  font-size: 13px;
+  margin-top: 12px;
   text-align: right;
 }
 
-.life-footer {
-  width: 100%;
-  padding-top: 20px;
-  padding-bottom: 26px;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 12px;
-  border-top: 1px solid rgba(180, 190, 203, 0.16);
+/* 4. Section headings, nickname story and content cards */
+.life-section {
+  padding-block: clamp(52px, 7vw, 92px);
+  border-top: 1px solid var(--line);
 }
 
-/* Mobile layout */
-@media (max-width: 680px) {
-  .life .nav {
-    flex-wrap: nowrap;
+.life-section-heading {
+  margin-bottom: clamp(24px, 4vw, 42px);
+}
+
+.life-section h2 {
+  font-size: clamp(37px, 4.7vw, 57px);
+  line-height: 1.12;
+}
+
+.life-section-heading p {
+  color: var(--muted);
+  font-size: 15px;
+  margin-top: 9px;
+}
+
+.life-about-content {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  align-items: center;
+  gap: clamp(25px, 7vw, 90px);
+}
+
+.life-name-mark {
+  color: var(--blue);
+  font: italic clamp(62px, 9vw, 118px) / 1 Georgia, serif;
+  letter-spacing: -0.07em;
+  text-align: center;
+}
+
+.life-name-mark span {
+  color: var(--accent);
+}
+
+.life-about-content p,
+.life-journey-copy p {
+  font-size: 16px;
+  line-height: 1.9;
+  color: var(--muted);
+}
+
+.life-about-content p + p,
+.life-journey-copy p + p {
+  margin-top: 15px;
+}
+
+/* 5. Music */
+.life-music-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 24px;
+}
+
+.life-artist-feature {
+  background: linear-gradient(145deg, var(--artist-from), var(--artist-to) 80%);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 26px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 28px;
+}
+
+.life-record-art {
+  width: min(68%, 205px);
+  aspect-ratio: 1;
+  align-self: center;
+  display: grid;
+  place-items: center;
+  border: 1px solid #9eaecb40;
+  border-radius: 50%;
+  background:
+    repeating-radial-gradient(circle, transparent 0 5px, #a6b2c41c 6px 7px),
+    conic-gradient(from 38deg, #101722, #465166 24%, #141d2a 42%, #374056 69%, #101722);
+  box-shadow: 7px 16px 28px #0b101780;
+}
+
+.life-record-art span {
+  width: 36%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, #121924 0 7%, transparent 8%),
+    radial-gradient(circle, #d9b9a1 0 65%, #a18eac 66% 100%);
+}
+
+.life-artist-copy h3 {
+  margin-top: 9px;
+  font-family: Georgia, serif;
+  font-size: clamp(22px, 3vw, 32px);
+  letter-spacing: -0.04em;
+  font-weight: 400;
+}
+
+.life-artist-copy h3 span {
+  margin-left: 8px;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 0.64em;
+  letter-spacing: 0;
+}
+
+.life-artist-copy p {
+  color: var(--muted);
+  font-size: 14px;
+  margin-top: 10px;
+}
+
+.life-artist-copy .life-small-label {
+  color: var(--accent);
+  font-size: 11px;
+}
+
+.life-artist-earlier {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  margin-top: 18px;
+  color: var(--text);
+  font-size: 14px;
+}
+
+.life-artist-earlier span {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 3px;
+}
+
+.life-playlist {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 24px 26px;
+}
+
+.life-playlist h3,
+.life-game-details h3,
+.life-journey-copy h3,
+.life-little-card h3 {
+  color: var(--text);
+  font-size: 18px;
+  line-height: 1.35;
+  font-weight: 600;
+}
+
+.life-track-list,
+.life-game-list {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 0;
+}
+
+.life-track-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid var(--line);
+  color: var(--text);
+  font-size: 15px;
+}
+
+.life-track-list li:last-child {
+  border: 0;
+}
+
+.life-track-link > span[aria-hidden] {
+  color: var(--lavender);
+  opacity: 0.8;
+}
+
+/* Music links and a brief vinyl animation when a song is selected.
+   The motion does not imply that audio is playing on this page. */
+.life-player-note {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.life-track-link {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 13px 0;
+  color: var(--text);
+}
+
+.life-track-link:hover,
+.life-track-link:focus-visible {
+  color: var(--accent);
+}
+
+.life-record-art.is-spinning {
+  animation: life-record-spin 2.8s linear 1;
+}
+
+@keyframes life-record-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(720deg); }
+}
+
+/* 6. Gaming */
+.life-gaming-grid {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: 24px;
+}
+
+.life-game-feature {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: linear-gradient(140deg, var(--game-from), var(--game-to));
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 30px;
+  display: flex;
+  align-items: flex-end;
+  min-height: 300px;
+}
+
+.life-game-pattern {
+  z-index: -1;
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 75% 23%, #92b9d53b 0 2%, transparent 2.4%),
+    repeating-radial-gradient(circle at 75% 23%, transparent 0 33px, #9ab7c923 34px 35px, transparent 36px 66px),
+    linear-gradient(120deg, transparent 54%, #86a8c011 54% 55%, transparent 55%);
+  mask-image: linear-gradient(#000 0%, #0000 95%);
+}
+
+.life-game-copy h3 {
+  color: var(--blue);
+  font: 400 clamp(68px, 9vw, 108px) / 1 Georgia, serif;
+  letter-spacing: -0.08em;
+  margin: 8px 0 10px;
+}
+
+.life-game-copy p {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.life-game-copy .life-game-stat {
+  font-size: 27px;
+  color: var(--text);
+  margin-top: 20px;
+  letter-spacing: -0.04em;
+  line-height: 1.35;
+}
+
+.life-game-stat span {
+  font-size: 12px;
+  color: var(--muted);
+  letter-spacing: 0;
+  display: block;
+}
+
+.life-game-details {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 26px;
+}
+
+.life-game-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.life-game-list li {
+  padding: 9px 11px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  border-radius: 9px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.life-game-list li span {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.life-game-memory {
+  margin-top: 22px;
+  padding-top: 19px;
+  border-top: 1px solid var(--line);
+}
+
+.life-game-memory p {
+  margin-top: 8px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* Two featured game categories, without empty links or invented statistics. */
+.life-game-focus {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.life-game-tile {
+  display: flex;
+  min-height: 96px;
+  flex-direction: column;
+  justify-content: flex-end;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px;
+  background: var(--surface);
+  overflow-wrap: anywhere;
+}
+
+.life-game-tile-valorant {
+  border-top: 3px solid #e66e73;
+}
+
+.life-game-tile-delta {
+  border-top: 3px solid #77a592;
+}
+
+.life-game-tile h3 {
+  font-size: 16px;
+}
+
+.life-game-tile p {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* 7. Travel and life: abstract horizon, not a claimed travel photograph. */
+.life-journey {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--card);
+}
+
+.life-horizon {
+  min-height: 290px;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 70% 42%, #e1b7a96b, transparent 44%),
+    linear-gradient(to bottom, var(--sky-start), var(--sky-end) 65%, #445e74 66%);
+}
+
+.life-horizon-light {
+  position: absolute;
+  left: 66%;
+  top: 36%;
+  width: 48px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #f4d6b0;
+  box-shadow: 0 0 60px 13px #e5b39d6e;
+}
+
+.life-horizon-sea {
+  position: absolute;
+  inset: 63% 0 0;
+  background:
+    linear-gradient(173deg, transparent 20%, #a8b8ce26 21%, transparent 22% 44%, #bac0d22c 45%, transparent 46%),
+    linear-gradient(180deg, var(--sea-top), var(--sea-bottom) 93%);
+}
+
+.life-journey-copy {
+  align-self: center;
+  padding: clamp(26px, 4vw, 48px);
+}
+
+.life-journey-copy h3 {
+  margin-bottom: 13px;
+  font: 400 26px / 1.2 Georgia, serif;
+}
+
+/* 8. Small preferences and hidden Easter egg */
+.life-little-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  align-items: stretch;
+}
+
+.life-little-card {
+  min-height: 180px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 22px;
+}
+
+.life-little-card h3 {
+  font-size: 16px;
+  margin-top: 14px;
+}
+
+.life-little-card p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+  margin-top: 6px;
+}
+
+.life-number {
+  background: none;
+  border: none;
+  padding: 0 6px;
+  font: italic 68px / 1 Georgia, serif;
+  color: var(--accent);
+  cursor: pointer;
+  transition: color 160ms, transform 160ms;
+}
+
+.life-number:hover {
+  color: var(--lavender);
+  transform: rotate(-6deg);
+}
+
+.life-number[aria-expanded="true"] {
+  color: var(--lavender);
+}
+
+.life-cola-art {
+  display: block;
+  width: 35px;
+  height: 63px;
+  border-radius: 7px 7px 9px 9px;
+  position: relative;
+  background: linear-gradient(90deg, #9f303e, #df6b70 50%, #a83444);
+  border-block: 3px solid #c1b9b8;
+  overflow: hidden;
+}
+
+.life-cola-art span {
+  position: absolute;
+  width: 70px;
+  height: 23px;
+  top: 16px;
+  left: -10px;
+  border: 3px solid #f7dfd1;
+  border-color: transparent transparent #f7dfd1 transparent;
+  border-radius: 50%;
+  rotate: -24deg;
+}
+
+.life-palette {
+  min-height: 68px;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  align-items: center;
+  gap: 5px;
+}
+
+.life-palette button {
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--swatch);
+  cursor: pointer;
+}
+
+.life-palette button[aria-pressed="true"] {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.life-auto-theme {
+  padding: 2px 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font-size: 12px;
+  margin-top: 8px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.life-auto-theme[aria-pressed="true"] {
+  color: var(--muted);
+}
+
+.life-cola-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 45px;
+  min-height: 68px;
+  background: none;
+  border: 0;
+  padding: 2px;
+  transition: transform 180ms;
+}
+
+.life-cola-button:hover {
+  transform: rotate(-8deg);
+}
+
+.life-little-card .life-cola-surprise {
+  font-weight: 700;
+  color: var(--accent);
+}
+
+/* 9. Footer and atmosphere status */
+.life-footer {
+  border-top: 1px solid var(--line);
+  padding-block: 27px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.life-footer p,
+.life-footer a:not(.life-brand) {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.life-footer > div p {
+  margin-top: 7px;
+}
+
+.life-footer-links {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.life-atmosphere {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.life-atmosphere > span:first-child {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent);
+}
+
+/* 10. Responsive layout and accessibility */
+@media (max-width: 850px) {
+  .life-nav {
+    flex-wrap: wrap;
+    gap: 0;
+    min-height: auto;
+    padding-block: 12px 8px;
   }
 
-  .life .brand {
-    width: auto;
+  .life-nav-links {
+    order: 3;
+    width: 100%;
+    gap: 20px;
+    overflow-x: auto;
+    padding-block: 10px 3px;
+    scrollbar-width: thin;
   }
 
   .life-hero {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 32px;
-  }
-
-  .life-photo {
-    max-width: 340px;
+    min-height: 580px;
+    gap: 40px;
   }
 
   .life-hero h1 {
-    font-size: clamp(44px, 10vw, 60px);
+    font-size: clamp(54px, 8.5vw, 82px);
   }
 
-  .life-lead {
+  .life-section,
+  .life-hero {
+    scroll-margin-top: 118px;
+  }
+}
+
+@media (max-width: 620px) {
+  .life-hero,
+  .life-about-content,
+  .life-music-grid,
+  .life-gaming-grid,
+  .life-journey {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .life-hero {
+    min-height: auto;
+    padding-block: 56px;
+    gap: 34px;
+  }
+
+  .life-hero h1 {
+    font-size: clamp(49px, 12vw, 68px);
+  }
+
+  .life-explore {
     margin-top: 24px;
-    font-size: 17px;
+  }
+
+  .life-photo {
+    max-width: 280px;
+    justify-self: start;
+  }
+
+  .life-name-mark {
+    text-align: left;
+    font-size: 68px;
+  }
+
+  .life-artist-feature,
+  .life-playlist,
+  .life-game-feature,
+  .life-game-details {
+    padding: 22px;
+  }
+
+  .life-horizon {
+    min-height: 205px;
+  }
+
+  .life-little-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .life-little-card {
+    min-height: 0;
+  }
+
+  .life-footer {
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 360px) {
+  .life-academic-link span:first-child {
+    font-size: 11px;
+  }
+
+  .life-nav-links {
+    gap: 14px;
+  }
+
+  .life-game-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:has(body.life) {
+    scroll-behavior: auto;
+  }
+
+  .life *,
+  .life *::before,
+  .life *::after {
+    animation: none !important;
+    transition: none !important;
   }
 }

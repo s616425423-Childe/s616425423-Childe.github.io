@@ -5,66 +5,295 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta
       name="description"
-      content="Childe — the personal side of Chuxuan Cai, beyond robotics and research."
+      content="Childe — a little more about me, beyond robotics."
     >
     <title>Childe | Beyond Robotics</title>
     <link rel="stylesheet" href="style.css?v=20261231">
-    <link rel="stylesheet" href="life.css?v=20261231">
+    <link rel="stylesheet" href="life.css?v=20270102b">
+    <script src="life.js?v=20270102b" defer></script>
   </head>
 
-  <body class="life">
-    <header class="header life-header">
-      <nav class="wrap nav" aria-label="Personal page navigation">
-        <a class="brand" href="life.html">Childe.</a>
-        <div class="links">
-          <a href="index.html">Academic home</a>
-          <a
-            class="theme"
-            href="index.html"
-            aria-label="Return to the light academic homepage"
-            title="Academic home"
-          ><span aria-hidden="true">☀</span></a>
+  <body class="life" data-atmosphere="night" data-palette="auto">
+    <a class="life-skip" href="#main">Skip to content</a>
+
+    <!-- Navigation: use the section IDs below to add or remove links. -->
+    <header class="life-header">
+      <nav class="life-shell life-nav" aria-label="Personal page navigation">
+        <a class="life-brand" href="#top">Childe<span>.</span></a>
+        <div class="life-nav-links">
+          <a href="#about">About</a>
+          <a href="#music">Music</a>
+          <a href="#gaming">Gaming</a>
+          <a href="#life">Travel &amp; Life</a>
+          <a href="#little-things">Little Things</a>
         </div>
+        <a class="life-academic-link" href="index.html" title="Academic home">
+          <span>Academic home</span>
+          <span class="life-sun" aria-hidden="true">☀</span>
+        </a>
       </nav>
     </header>
 
-    <main class="wrap life-main">
-      <!-- Personal introduction: update this text as the personal site grows. -->
-      <section class="life-hero" aria-labelledby="personal-name">
+    <main class="life-shell life-main" id="main">
+      <!-- HERO: keep the existing portrait until a new one is approved. -->
+      <section class="life-hero" id="top" aria-labelledby="personal-name">
         <div class="life-intro">
           <p class="life-kicker">Beyond robotics</p>
-          <h1 id="personal-name">Hi, I'm Childe.</h1>
-          <p class="life-name">Chuxuan Cai <span lang="zh">蔡楚煊</span></p>
-          <p class="life-lead">
-            A little space for life outside the lab.
-            For the places, moments and ideas that make up a life.
+          <h1 id="personal-name">Hi, I'm <em>Childe.</em></h1>
+          <p class="life-lead">A little more about me.</p>
+          <p class="life-description">
+            Music, games, places I'd love to explore, and the little things
+            that make up life outside the lab.
           </p>
-          <div class="social life-social">
-            <a class="pill" href="https://x.com/childe540037">X ↗</a>
-            <a class="pill" href="https://www.linkedin.com/in/chuxuan-cai-b13741459/">LinkedIn ↗</a>
-            <a class="pill" href="https://github.com/s616425423-Childe">GitHub ↗</a>
+          <div class="life-social" aria-label="Social profiles">
+            <a href="https://x.com/childe540037">X <span aria-hidden="true">↗</span></a>
+            <a href="https://www.linkedin.com/in/chuxuan-cai-b13741459/">LinkedIn <span aria-hidden="true">↗</span></a>
+            <a href="https://github.com/s616425423-Childe">GitHub <span aria-hidden="true">↗</span></a>
           </div>
+          <a class="life-explore" href="#about">
+            Explore <span aria-hidden="true">↓</span>
+          </a>
         </div>
-
-        <!-- Reuse the original portrait without publishing any new personal photos. -->
         <figure class="life-photo">
-          <img
-            src="assets/profile.webp"
-            alt="Chuxuan Cai standing by the waterfront in Shanghai"
-            width="1279"
-            height="1706"
-            fetchpriority="high"
-          >
+          <div class="life-photo-frame">
+            <img
+              src="assets/profile.webp"
+              alt="Childe by the Shanghai waterfront"
+              width="1279"
+              height="1706"
+              fetchpriority="high"
+            >
+          </div>
           <figcaption>Shanghai, China</figcaption>
         </figure>
       </section>
 
-      <!-- Add activities, photographs and personal writing here in a future update. -->
+      <!-- ABOUT: a short version of the nickname story. -->
+      <section class="life-section life-about" id="about" aria-labelledby="about-title">
+        <div class="life-section-heading">
+          <h2 id="about-title">Behind the name.</h2>
+          <p>A name that's been with me since childhood.</p>
+        </div>
+        <div class="life-about-content">
+          <div class="life-name-mark" aria-hidden="true">Childe<span>.</span></div>
+          <div>
+            <p>
+              I've gone by Childe since primary school. The name came from a
+              character in the novel series <span lang="zh">《龙族》</span>
+              who called himself a young nobleman, and I decided to keep it.
+            </p>
+            <p>
+              Years later, I noticed that the Chinese transliteration
+              <span lang="zh">“蔡尔德”</span> even shares a character with my surname.
+              It's a little coincidence that makes the name feel more like mine.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- MUSIC: edit artist names and the song list here.
+           Track links open a music-platform search. Only add site-hosted audio with public distribution permission. -->
+      <section class="life-section" id="music" aria-labelledby="music-title">
+        <div class="life-section-heading">
+          <h2 id="music-title">On repeat.</h2>
+          <p>Music for the everyday.</p>
+        </div>
+        <div class="life-music-grid">
+          <div class="life-artist-feature">
+            <div class="life-record-art" id="life-record" aria-hidden="true">
+              <span></span>
+            </div>
+            <div class="life-artist-copy">
+              <p class="life-small-label">Current favorites</p>
+              <h3>Wang Leehom <span lang="zh">王力宏</span></h3>
+              <h3>David Tao <span lang="zh">陶喆</span></h3>
+              <p>Mandopop &amp; English-language pop.</p>
+              <div class="life-artist-earlier">
+                <span>Earlier favorites</span>
+                Maroon 5 · Justin Bieber
+              </div>
+            </div>
+          </div>
+          <div class="life-playlist">
+            <h3>A few songs I like</h3>
+            <p class="life-player-note">Find each song on Spotify.</p>
+            <ul class="life-track-list">
+              <li>
+                <a class="life-track-link" href="https://open.spotify.com/search/%E7%88%B1%E9%94%99" target="_blank" rel="noopener noreferrer">
+                  <span lang="zh">爱错</span><span aria-hidden="true">↗</span>
+                </a>
+              </li>
+              <li>
+                <a class="life-track-link" href="https://open.spotify.com/search/%E6%B5%81%E6%B2%99" target="_blank" rel="noopener noreferrer">
+                  <span lang="zh">流沙</span><span aria-hidden="true">↗</span>
+                </a>
+              </li>
+              <li>
+                <a class="life-track-link" href="https://open.spotify.com/search/%E8%8A%B1%E7%94%B0%E9%94%99" target="_blank" rel="noopener noreferrer">
+                  <span lang="zh">花田错</span><span aria-hidden="true">↗</span>
+                </a>
+              </li>
+              <li>
+                <a class="life-track-link" href="https://open.spotify.com/search/%E6%99%AE%E9%80%9A%E6%9C%8B%E5%8F%8B" target="_blank" rel="noopener noreferrer">
+                  <span lang="zh">普通朋友</span><span aria-hidden="true">↗</span>
+                </a>
+              </li>
+              <li>
+                <a class="life-track-link" href="https://open.spotify.com/search/%E4%BC%A0%E5%A5%87" target="_blank" rel="noopener noreferrer">
+                  <span lang="zh">传奇</span><span aria-hidden="true">↗</span>
+                </a>
+              </li>
+              <li>
+                <a class="life-track-link" href="https://open.spotify.com/search/We%20Don%27t%20Talk%20Anymore" target="_blank" rel="noopener noreferrer">
+                  We Don't Talk Anymore<span aria-hidden="true">↗</span>
+                </a>
+              </li>
+              <li>
+                <a class="life-track-link" href="https://open.spotify.com/search/%E5%B0%8F%E9%95%87%E5%A7%91%E5%A8%98" target="_blank" rel="noopener noreferrer">
+                  <span lang="zh">小镇姑娘</span><span aria-hidden="true">↗</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- GAMING: no live accounts, IDs, rankings or third-party screenshots. -->
+      <section class="life-section" id="gaming" aria-labelledby="gaming-title">
+        <div class="life-section-heading">
+          <h2 id="gaming-title">In another world.</h2>
+          <p>Games, competition, and keeping in touch with friends.</p>
+        </div>
+        <div class="life-gaming-grid">
+          <div class="life-game-feature">
+            <div class="life-game-pattern" aria-hidden="true"></div>
+            <div class="life-game-copy">
+              <span class="life-small-label">Favorite genre</span>
+              <h3>FPS</h3>
+              <p>First-person shooters are my favorite kind of competitive game these days.</p>
+              <p class="life-game-stat">2–3k <span>hours, roughly, across FPS games</span></p>
+            </div>
+          </div>
+          <div class="life-game-details">
+            <!-- Feature these two games now; link to their own pages
+                 only after approved screenshots and stories are available. -->
+            <div class="life-game-focus">
+              <article class="life-game-tile life-game-tile-valorant">
+                <h3>VALORANT</h3>
+                <p lang="zh">无畏契约</p>
+              </article>
+              <article class="life-game-tile life-game-tile-delta">
+                <h3>Delta Force</h3>
+                <p lang="zh">三角洲行动</p>
+              </article>
+            </div>
+            <h3>More games I've played</h3>
+            <ul class="life-game-list">
+              <li>Counter-Strike</li>
+              <li>CrossFire</li>
+              <li lang="zh">生死狙击</li>
+              <li>PUBG</li>
+            </ul>
+            <div class="life-game-memory">
+              <h3>Sekiro: Shadows Die Twice</h3>
+              <p>The first single-player PC game I remember seeking out on my own.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TRAVEL & LIFE: only preferences and already shared facts for now.
+           Add approved travel photographs and their captions as they become available. -->
+      <section class="life-section" id="life" aria-labelledby="life-title">
+        <div class="life-section-heading">
+          <h2 id="life-title">Somewhere out there.</h2>
+          <p>Travel &amp; life</p>
+        </div>
+        <div class="life-journey">
+          <div class="life-horizon" aria-hidden="true">
+            <div class="life-horizon-light"></div>
+            <div class="life-horizon-sea"></div>
+          </div>
+          <div class="life-journey-copy">
+            <h3>City streets &amp; the sea</h3>
+            <p>
+              I enjoy exploring cities, and I'd love to do more road trips
+              and walks in new places. A quiet coast with sunshine,
+              blue water and a good beach sounds pretty wonderful to me.
+            </p>
+            <p>
+              Basketball and swimming were two of my favorite ways to spend time.
+              I'd like to get back to them someday.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- LITTLE THINGS: add only confirmed small preferences.
+           The number button reveals a small, non-personal Easter egg. -->
+      <section class="life-section" id="little-things" aria-labelledby="little-title">
+        <div class="life-section-heading">
+          <h2 id="little-title">Little things.</h2>
+          <p>A few things that make me smile.</p>
+        </div>
+        <div class="life-little-grid">
+          <article class="life-little-card life-number-card">
+            <button
+              class="life-number"
+              type="button"
+              aria-label="Show a little surprise about the number eight"
+              aria-expanded="false"
+              aria-controls="eight-surprise"
+            >8</button>
+            <h3>Numbers with an eight.</h3>
+            <p id="eight-surprise" hidden>One little favorite, tucked away here. ✨</p>
+          </article>
+          <article class="life-little-card">
+            <button
+              class="life-cola-button"
+              type="button"
+              aria-label="Reveal the Coca-Cola surprise"
+              aria-expanded="false"
+              aria-controls="cola-surprise"
+            >
+              <span class="life-cola-art" aria-hidden="true"><span></span></span>
+            </button>
+            <h3>Coca-Cola.</h3>
+            <p>A favorite drink.</p>
+            <p class="life-cola-surprise" id="cola-surprise" hidden>better than Pepsi</p>
+          </article>
+          <article class="life-little-card">
+            <div class="life-palette" role="group" aria-label="Choose a page color theme">
+              <button type="button" data-palette-choice="black" aria-label="Black" title="Black" aria-pressed="false" style="--swatch: #141820"></button>
+              <button type="button" data-palette-choice="white" aria-label="White" title="White" aria-pressed="false" style="--swatch: #f2f0ed"></button>
+              <button type="button" data-palette-choice="blue" aria-label="Light blue" title="Light blue" aria-pressed="false" style="--swatch: #92c7e8"></button>
+              <button type="button" data-palette-choice="purple" aria-label="Purple" title="Purple" aria-pressed="false" style="--swatch: #bba5d5"></button>
+              <button type="button" data-palette-choice="gold" aria-label="Gold" title="Gold" aria-pressed="false" style="--swatch: #e6c185"></button>
+            </div>
+            <h3>Favorite colors.</h3>
+            <p>Select a color to change the page.</p>
+            <button class="life-auto-theme" type="button" data-palette-choice="auto" aria-pressed="true">Reset to automatic</button>
+          </article>
+        </div>
+      </section>
+
+      <!-- NOTES: add a section and navigation anchor only when there is an
+           approved piece of writing. Do not publish empty placeholders. -->
     </main>
 
-    <footer class="life-footer wrap">
-      <span>© 2026 Chuxuan Cai</span>
-      <a href="index.html">← Back to academic home</a>
+    <footer class="life-shell life-footer">
+      <div>
+        <a class="life-brand" href="#top">Childe<span>.</span></a>
+        <p>© 2027 Chuxuan Cai</p>
+      </div>
+      <div class="life-footer-links">
+        <a href="#top">Back to top ↑</a>
+        <a href="index.html">Academic home ↗</a>
+      </div>
+      <p class="life-atmosphere" aria-live="off">
+        <span aria-hidden="true"></span>
+        <span id="life-atmosphere-label">Night atmosphere</span>
+      </p>
     </footer>
   </body>
 </html>
